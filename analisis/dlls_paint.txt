@@ -1,0 +1,168 @@
+﻿DLL CARGADAS POR MS PAINT (total: 166)
+======================================================================
+advapi32.dll                                  C:\WINDOWS\System32\advapi32.dll
+AIServices.dll                                C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\AIServices.dll
+AIStore.dll                                   C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\AIStore.dll
+AppXDeploymentClient.dll                      C:\Windows\System32\AppXDeploymentClient.dll
+BasePaint.dll                                 C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\BasePaint.dll
+Bcp47Langs.dll                                C:\WINDOWS\SYSTEM32\Bcp47Langs.dll
+bcp47mrm.dll                                  C:\WINDOWS\SYSTEM32\bcp47mrm.dll
+bcrypt.dll                                    C:\WINDOWS\SYSTEM32\bcrypt.dll
+bcryptPrimitives.dll                          C:\WINDOWS\System32\bcryptPrimitives.dll
+Cabinet.dll                                   C:\WINDOWS\SYSTEM32\Cabinet.dll
+cfgmgr32.dll                                  C:\WINDOWS\SYSTEM32\cfgmgr32.dll
+clbcatq.dll                                   C:\WINDOWS\System32\clbcatq.dll
+combase.dll                                   C:\WINDOWS\System32\combase.dll
+COMCTL32.dll                                  C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.8115_none_3e075c82e3354f9c\COMCTL32.dll
+COMDLG32.dll                                  C:\WINDOWS\System32\COMDLG32.dll
+coml2.dll                                     C:\WINDOWS\System32\coml2.dll
+CONCRT140.dll                                 C:\Program Files\WindowsApps\Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe\CONCRT140.dll
+CoreMessaging.dll                             C:\WINDOWS\SYSTEM32\CoreMessaging.dll
+CoreMessagingXP.dll                           C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\CoreMessagingXP.dll
+CRYPT32.dll                                   C:\WINDOWS\System32\CRYPT32.dll
+cryptbase.dll                                 C:\WINDOWS\SYSTEM32\cryptbase.dll
+cryptnet.dll                                  C:\WINDOWS\SYSTEM32\cryptnet.dll
+cryptsp.dll                                   C:\WINDOWS\SYSTEM32\cryptsp.dll
+d2d1.dll                                      C:\WINDOWS\SYSTEM32\d2d1.dll
+D3D10Warp.dll                                 C:\WINDOWS\SYSTEM32\D3D10Warp.dll
+d3d11.dll                                     C:\WINDOWS\SYSTEM32\d3d11.dll
+D3DCOMPILER_47.dll                            C:\WINDOWS\SYSTEM32\D3DCOMPILER_47.dll
+DataExchange.dll                              C:\WINDOWS\system32\DataExchange.dll
+dcomp.dll                                     C:\WINDOWS\SYSTEM32\dcomp.dll
+dcompi.dll                                    C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\dcompi.dll
+devobj.dll                                    C:\WINDOWS\SYSTEM32\devobj.dll
+directxdatabasehelper.dll                     C:\WINDOWS\SYSTEM32\directxdatabasehelper.dll
+drvstore.dll                                  C:\WINDOWS\SYSTEM32\drvstore.dll
+dwmapi.dll                                    C:\WINDOWS\SYSTEM32\dwmapi.dll
+dwmcorei.dll                                  C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\dwmcorei.dll
+DWrite.dll                                    C:\WINDOWS\SYSTEM32\DWrite.dll
+dxcore.dll                                    C:\WINDOWS\SYSTEM32\dxcore.dll
+dxgi.dll                                      C:\WINDOWS\SYSTEM32\dxgi.dll
+efswrt.dll                                    C:\Windows\System32\efswrt.dll
+elscore.dll                                   C:\WINDOWS\SYSTEM32\elscore.dll
+EnumHelper.dll                                C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\EnumHelper.dll
+execmodelclient.dll                           C:\Windows\System32\execmodelclient.dll
+execmodelproxy.dll                            C:\WINDOWS\system32\execmodelproxy.dll
+FeatureStaging.dll                            C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\FeatureStaging.dll
+GDI32.dll                                     C:\WINDOWS\System32\GDI32.dll
+gdi32full.dll                                 C:\WINDOWS\System32\gdi32full.dll
+gdiplus.dll                                   C:\WINDOWS\WinSxS\amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.26100.8246_none_6ef5395a3dc52f61\gdiplus.dll
+globinputhost.dll                             C:\WINDOWS\SYSTEM32\globinputhost.dll
+iertutil.dll                                  C:\WINDOWS\SYSTEM32\iertutil.dll
+imagehlp.dll                                  C:\WINDOWS\System32\imagehlp.dll
+ImageProcessing.dll                           C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\ImageProcessing.dll
+IMM32.dll                                     C:\WINDOWS\System32\IMM32.dll
+InputHost.dll                                 C:\Windows\System32\InputHost.dll
+kernel.appcore.dll                            C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+KERNEL32.DLL                                  C:\WINDOWS\System32\KERNEL32.DLL
+KERNELBASE.dll                                C:\WINDOWS\System32\KERNELBASE.dll
+marshal.dll                                   C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\marshal.dll
+mfc140u.dll                                   C:\Program Files\WindowsApps\Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe\mfc140u.dll
+Microsoft.DirectManipulation.dll              C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.DirectManipulation.dll
+Microsoft.ImageCreation.dll                   C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\Microsoft.ImageCreation.dll
+Microsoft.InputStateManager.dll               C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.InputStateManager.dll
+Microsoft.Internal.FrameworkUdk.dll           C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.Internal.FrameworkUdk.dll
+Microsoft.Internal.FrameworkUdk.System.dll    C:\WINDOWS\SYSTEM32\Microsoft.Internal.FrameworkUdk.System.dll
+Microsoft.Internal.WarpPal.dll                C:\WINDOWS\SYSTEM32\Microsoft.Internal.WarpPal.dll
+Microsoft.UI.Composition.OSSupport.dll        C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.Composition.OSSupport.dll
+Microsoft.UI.dll                              C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.dll
+Microsoft.UI.Input.dll                        C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.Input.dll
+Microsoft.UI.Windowing.Core.dll               C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.Windowing.Core.dll
+Microsoft.UI.Windowing.dll                    C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.Windowing.dll
+Microsoft.UI.Xaml.Controls.dll                C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.Xaml.Controls.dll
+Microsoft.UI.Xaml.dll                         C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.UI.Xaml.dll
+Microsoft.Windows.AI.AICapabilities.dll       C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.Windows.AI.AICapabilities.dll
+Microsoft.Windows.ApplicationModel.Resources.dll C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.Windows.ApplicationModel.Resources.dll
+Microsoft.Windows.Workloads.dll               C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.Windows.Workloads.dll
+Microsoft.WindowsAppRuntime.dll               C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.WindowsAppRuntime.dll
+Microsoft.WindowsAppRuntime.Insights.Resource.dll C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\Microsoft.WindowsAppRuntime.Insights.Resource.dll
+MRM.dll                                       C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\MRM.dll
+msasn1.dll                                    C:\WINDOWS\SYSTEM32\msasn1.dll
+MSCTF.dll                                     C:\WINDOWS\System32\MSCTF.dll
+mspaint.exe                                   C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\mspaint.exe
+msvcp_win.dll                                 C:\WINDOWS\System32\msvcp_win.dll
+MSVCP140.dll                                  C:\Program Files\WindowsApps\Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe\MSVCP140.dll
+msvcrt.dll                                    C:\WINDOWS\System32\msvcrt.dll
+ncrypt.dll                                    C:\WINDOWS\SYSTEM32\ncrypt.dll
+netutils.dll                                  C:\WINDOWS\SYSTEM32\netutils.dll
+NInput.dll                                    C:\WINDOWS\SYSTEM32\NInput.dll
+NTASN1.dll                                    C:\WINDOWS\SYSTEM32\NTASN1.dll
+ntdll.dll                                     C:\WINDOWS\SYSTEM32\ntdll.dll
+ntmarta.dll                                   C:\WINDOWS\SYSTEM32\ntmarta.dll
+nvgpucomp64.dll                               C:\WINDOWS\System32\DriverStore\FileRepository\nvam.inf_amd64_b156df8c84b57819\nvgpucomp64.dll
+nvldumdx.dll                                  C:\WINDOWS\System32\DriverStore\FileRepository\nvam.inf_amd64_b156df8c84b57819\nvldumdx.dll
+NvMemMapStoragex.dll                          C:\WINDOWS\System32\DriverStore\FileRepository\nvam.inf_amd64_b156df8c84b57819\NvMemMapStoragex.dll
+nvppex.dll                                    C:\WINDOWS\System32\DriverStore\FileRepository\nvam.inf_amd64_b156df8c84b57819\nvppex.dll
+nvspcap64.dll                                 C:\WINDOWS\system32\nvspcap64.dll
+nvwgf2umx.dll                                 C:\WINDOWS\System32\DriverStore\FileRepository\nvam.inf_amd64_b156df8c84b57819\nvwgf2umx.dll
+ole32.dll                                     C:\WINDOWS\System32\ole32.dll
+oleacc.dll                                    C:\Windows\System32\oleacc.dll
+OLEAUT32.dll                                  C:\WINDOWS\System32\OLEAUT32.dll
+OneCoreCommonProxyStub.dll                    C:\Windows\System32\OneCoreCommonProxyStub.dll
+OneCoreUAPCommonProxyStub.dll                 C:\Windows\System32\OneCoreUAPCommonProxyStub.dll
+PaintAIManager.dll                            C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\PaintAIManager.dll
+PaintTools.dll                                C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\PaintTools.dll
+PaintUI.dll                                   C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\PaintUI.dll
+PGS.dll                                       C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\PGS.dll
+PhotoMetadataHandler.dll                      C:\WINDOWS\SYSTEM32\PhotoMetadataHandler.dll
+PlatformHelpers.dll                           C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\PlatformHelpers.dll
+policymanager.dll                             C:\Windows\System32\policymanager.dll
+powrprof.dll                                  C:\WINDOWS\SYSTEM32\powrprof.dll
+profapi.dll                                   C:\WINDOWS\SYSTEM32\profapi.dll
+ProjectFile.dll                               C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\ProjectFile.dll
+PROPSYS.dll                                   C:\WINDOWS\SYSTEM32\PROPSYS.dll
+ProvenanceHelper.dll                          C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\ProvenanceHelper.dll
+Reporting.dll                                 C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\Reporting.dll
+RestartRecovery.dll                           C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\RestartRecovery.dll
+RoMetadata.dll                                C:\WINDOWS\SYSTEM32\RoMetadata.dll
+RPCRT4.dll                                    C:\WINDOWS\System32\RPCRT4.dll
+rsaenh.dll                                    C:\WINDOWS\system32\rsaenh.dll
+sechost.dll                                   C:\WINDOWS\System32\sechost.dll
+SETUPAPI.dll                                  C:\WINDOWS\System32\SETUPAPI.dll
+shcore.dll                                    C:\WINDOWS\System32\shcore.dll
+SHELL32.dll                                   C:\WINDOWS\System32\SHELL32.dll
+SHLWAPI.dll                                   C:\WINDOWS\System32\SHLWAPI.dll
+srvcli.dll                                    C:\WINDOWS\SYSTEM32\srvcli.dll
+sti.dll                                       C:\Windows\System32\sti.dll
+textinputframework.dll                        C:\WINDOWS\SYSTEM32\textinputframework.dll
+TextShaping.dll                               C:\WINDOWS\SYSTEM32\TextShaping.dll
+threadpoolwinrt.dll                           C:\Windows\System32\threadpoolwinrt.dll
+twinapi.appcore.dll                           C:\Windows\System32\twinapi.appcore.dll
+ucrtbase.dll                                  C:\WINDOWS\System32\ucrtbase.dll
+UIAutomationCore.DLL                          C:\WINDOWS\SYSTEM32\UIAutomationCore.DLL
+UMPDC.dll                                     C:\WINDOWS\SYSTEM32\UMPDC.dll
+urlmon.dll                                    C:\WINDOWS\SYSTEM32\urlmon.dll
+user32.dll                                    C:\WINDOWS\System32\user32.dll
+USERENV.dll                                   C:\WINDOWS\SYSTEM32\USERENV.dll
+USP10.dll                                     C:\WINDOWS\SYSTEM32\USP10.dll
+UxTheme.dll                                   C:\WINDOWS\SYSTEM32\UxTheme.dll
+VCRUNTIME140.dll                              C:\Program Files\WindowsApps\Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe\VCRUNTIME140.dll
+VCRUNTIME140_1.dll                            C:\Program Files\WindowsApps\Microsoft.VCLibs.140.00.UWPDesktop_14.0.33728.0_x64__8wekyb3d8bbwe\VCRUNTIME140_1.dll
+VERSION.dll                                   C:\WINDOWS\SYSTEM32\VERSION.dll
+Watermarker.dll                               C:\Program Files\WindowsApps\Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe\PaintApp\Watermarker.dll
+wiatrace.dll                                  C:\WINDOWS\SYSTEM32\wiatrace.dll
+win32u.dll                                    C:\WINDOWS\System32\win32u.dll
+Windows.ApplicationModel.dll                  C:\Windows\System32\Windows.ApplicationModel.dll
+Windows.Energy.dll                            C:\Windows\System32\Windows.Energy.dll
+Windows.Globalization.dll                     C:\Windows\System32\Windows.Globalization.dll
+Windows.Management.Workplace.dll              C:\Windows\System32\Windows.Management.Workplace.dll
+Windows.Security.Authentication.Web.Core.dll  C:\Windows\System32\Windows.Security.Authentication.Web.Core.dll
+Windows.Shell.ServiceHostBuilder.dll          C:\Windows\System32\Windows.Shell.ServiceHostBuilder.dll
+windows.staterepositorycore.dll               C:\WINDOWS\SYSTEM32\windows.staterepositorycore.dll
+Windows.Storage.ApplicationData.dll           C:\Windows\System32\Windows.Storage.ApplicationData.dll
+Windows.Storage.dll                           C:\WINDOWS\System32\Windows.Storage.dll
+Windows.UI.dll                                C:\Windows\System32\Windows.UI.dll
+Windows.UI.Immersive.dll                      C:\Windows\System32\Windows.UI.Immersive.dll
+Windows.Web.dll                               C:\Windows\System32\Windows.Web.dll
+Windows.Web.Http.dll                          C:\Windows\System32\Windows.Web.Http.dll
+windowscodecs.dll                             C:\Windows\System32\windowscodecs.dll
+windowsudk.shellcommon.dll                    C:\WINDOWS\system32\windowsudk.shellcommon.dll
+WINMM.dll                                     C:\WINDOWS\SYSTEM32\WINMM.dll
+WinRtTracing.dll                              C:\Windows\System32\WinRtTracing.dll
+WINSPOOL.DRV                                  C:\WINDOWS\SYSTEM32\WINSPOOL.DRV
+wintrust.dll                                  C:\WINDOWS\System32\wintrust.dll
+wintypes.dll                                  C:\WINDOWS\System32\wintypes.dll
+WinUIEdit.dll                                 C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\WinUIEdit.dll
+wldp.dll                                      C:\WINDOWS\SYSTEM32\wldp.dll
+wuceffectsi.dll                               C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.2_2.7.0.0_x64__8wekyb3d8bbwe\wuceffectsi.dll
+XmlLite.dll                                   C:\WINDOWS\SYSTEM32\XmlLite.dll

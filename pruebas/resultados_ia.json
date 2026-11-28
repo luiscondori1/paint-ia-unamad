@@ -1,0 +1,123 @@
+{
+  "resumen": {
+    "modelo": "gemini-3.5-flash-lite",
+    "casos": 12,
+    "aciertos": 12,
+    "precision": 1.0,
+    "latencia_media_ms": 2179,
+    "latencia_mediana_ms": 2144,
+    "latencia_min_ms": 1881,
+    "latencia_max_ms": 3244,
+    "confianza_media": 0.97
+  },
+  "detalle": [
+    {
+      "esperado": "casa",
+      "respuesta": "casa",
+      "categoria": "lugar",
+      "confianza": 0.95,
+      "latencia_ms": 3244,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "sol",
+      "respuesta": "sol",
+      "categoria": "naturaleza",
+      "confianza": 0.98,
+      "latencia_ms": 1919,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "árbol",
+      "respuesta": "arbol",
+      "categoria": "planta",
+      "confianza": 0.95,
+      "latencia_ms": 2172,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "carita feliz",
+      "respuesta": "cara feliz",
+      "categoria": "persona",
+      "confianza": 0.95,
+      "latencia_ms": 2212,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "pez",
+      "respuesta": "pez",
+      "categoria": "animal",
+      "confianza": 0.98,
+      "latencia_ms": 2209,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "flor",
+      "respuesta": "flor",
+      "categoria": "planta",
+      "confianza": 0.98,
+      "latencia_ms": 2201,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "reloj",
+      "respuesta": "reloj",
+      "categoria": "objeto",
+      "confianza": 0.98,
+      "latencia_ms": 2116,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "auto",
+      "respuesta": "auto",
+      "categoria": "vehiculo",
+      "confianza": 0.98,
+      "latencia_ms": 2260,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "barco",
+      "respuesta": "barco",
+      "categoria": "vehiculo",
+      "confianza": 0.98,
+      "latencia_ms": 1881,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "manzana",
+      "respuesta": "manzana",
+      "categoria": "alimento",
+      "confianza": 0.95,
+      "latencia_ms": 1921,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "taza",
+      "respuesta": "taza",
+      "categoria": "alimento",
+      "confianza": 0.98,
+      "latencia_ms": 2067,
+      "acierto": true,
+      "error": null
+    },
+    {
+      "esperado": "gato",
+      "respuesta": "gato",
+      "categoria": "animal",
+      "confianza": 0.95,
+      "latencia_ms": 1942,
+      "acierto": true,
+      "error": null
+    }
+  ]
+}

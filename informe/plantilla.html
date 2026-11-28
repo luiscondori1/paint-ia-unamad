@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe Práctica N.º 07 - Condori Paucar Luis Hernán</title>
+<style>
+  @page { size: A4; margin: 2.3cm 2.2cm 2.2cm 2.5cm;
+          @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 9pt Arial; color: #555; }
+          @bottom-left { content: "UNAMAD · Inteligencia Artificial · Práctica N.º 07"; font: 9pt Arial; color: #555; } }
+  @page :first { @bottom-right { content: none; } @bottom-left { content: none; } }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 15pt; color: #0b5e3c; border-bottom: 2px solid #0b5e3c; padding-bottom: 4px; margin: 0 0 12px; page-break-before: always; }
+  h2 { font-size: 12pt; color: #0b5e3c; margin: 18px 0 8px; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; }
+  p { text-align: justify; margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th { background: #0b5e3c; color: #fff; text-align: left; padding: 5px 6px; font-weight: bold; }
+  td { border: 1px solid #c9d3cd; padding: 4px 6px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f8f6; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  pre, .hex { font-family: Consolas, "Courier New", monospace; font-size: 7.8pt; background: #f6f7f9; border: 1px solid #d9dde3;
+              border-left: 3px solid #0b5e3c; padding: 7px 9px; white-space: pre; overflow: hidden; line-height: 1.3; margin: 6px 0 10px; }
+  figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #c9ced8; }
+  figcaption { font-size: 8.8pt; color: #444; margin-top: 4px; font-style: italic; }
+  .nota { background: #fffbe6; border-left: 3px solid #c58a00; padding: 7px 10px; font-size: 9.3pt; margin: 8px 0 12px; }
+  .ok { color: #11743a; font-weight: bold; }
+  .no { color: #b42318; font-weight: bold; }
+  .parcial { color: #a15c00; font-weight: bold; }
+  .nueva { color: #1d4ed8; font-weight: bold; }
+  .kpis { display: flex; gap: 10px; margin: 8px 0 14px; }
+  .kpi { flex: 1; border: 1px solid #c9d3cd; border-top: 3px solid #0b5e3c; padding: 8px; text-align: center; }
+  .kpi b { display: block; font-size: 16pt; color: #0b5e3c; }
+  .kpi span { font-size: 8.5pt; color: #444; }
+  ul, ol { margin: 4px 0 10px 18px; padding: 0; } li { margin-bottom: 3px; text-align: justify; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #eef1f4; padding: 0 3px; }
+  /* Carátula */
+  .caratula { height: 25cm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .caratula .uni { font-size: 17pt; font-weight: bold; color: #0b5e3c; letter-spacing: .5px; margin-top: 0.6cm; }
+  .caratula .fac { font-size: 12pt; margin-top: 6px; }
+  .caratula .escudo { margin: 1.1cm 0 0.9cm; }
+  .caratula .tipo { font-size: 11pt; letter-spacing: 3px; color: #555; }
+  .caratula .titulo { font-size: 17pt; font-weight: bold; margin: 10px 1cm 4px; line-height: 1.3; }
+  .caratula .sub { font-size: 12pt; color: #0b5e3c; margin-bottom: 1.2cm; }
+  .caratula table { width: 82%; font-size: 11pt; }
+  .caratula td { border: none; border-bottom: 1px solid #d5ddd8; padding: 7px 4px; background: none !important; text-align: left; }
+  .caratula td:first-child { font-weight: bold; width: 38%; color: #0b5e3c; }
+  .caratula .pie { margin-top: auto; font-size: 11pt; }
+  .indice td { border: none; border-bottom: 1px dotted #aaa; background: none !important; font-size: 10.5pt; padding: 5px 2px; }
+  svg text { font-family: Arial, sans-serif; }
+  .bloque, pre.arbol, pre.corto, pre.prompt { break-inside: avoid; page-break-inside: avoid; }
+  pre.prompt { white-space: pre-wrap; font-size: 8.2pt; }
+  .salto { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ============================== CARÁTULA ============================== -->
+<section class="caratula">
+  <div class="uni">UNIVERSIDAD NACIONAL AMAZÓNICA<br>DE MADRE DE DIOS</div>
+  <div class="fac">Facultad de Ingeniería<br>Escuela Profesional de Ingeniería de Sistemas e Informática</div>
+  <div style="height:2.2cm"></div>
+  <div class="tipo">INFORME TÉCNICO DE LABORATORIO</div>
+  <div class="titulo">Ingeniería Inversa Funcional y Reconstrucción Asistida por Inteligencia Artificial de Software de Escritorio</div>
+  <div class="sub">Opción B: «Paint IA», réplica de MS Paint con reconocimiento de bocetos</div>
+  <table>
+    <tr><td>Asignatura</td><td>Inteligencia Artificial</td></tr>
+    <tr><td>Práctica N.º</td><td>07</td></tr>
+    <tr><td>Docente</td><td>Alatrista Aguilar, Miguel Ángel</td></tr>
+    <tr><td>Estudiante</td><td>Condori Paucar, Luis Hernán</td></tr>
+    <tr><td>Código</td><td>22121004</td></tr>
+    <tr><td>Fecha</td><td>{{FECHA}}</td></tr>
+    <tr><td>Repositorio</td><td style="font-size:10pt">{{REPO}}</td></tr>
+  </table>
+  <div class="pie">Puerto Maldonado – Perú<br>2026</div>
+</section>
+
+<!-- ============================== ÍNDICE ============================== -->
+<h1>Índice</h1>
+<table class="indice">
+  <tr><td>1. Introducción y selección del software</td></tr>
+  <tr><td>2. Evidencias de ingeniería inversa</td></tr>
+  <tr><td style="padding-left:18px">2.1 Herramientas y método · 2.2 Árbol de interfaz (UI Automation) · 2.3 Inventario de controles y atajos</td></tr>
+  <tr><td style="padding-left:18px">2.4 Matriz de trazabilidad funcional · 2.5 Entradas, procesos y salidas · 2.6 Análisis de caja gris (DLL)</td></tr>
+  <tr><td style="padding-left:18px">2.7 Análisis de cabeceras de archivo · 2.8 Casos de uso y flujo funcional deducido</td></tr>
+  <tr><td>3. Ingeniería de prompts aplicada</td></tr>
+  <tr><td>4. Arquitectura del prototipo e integración de IA</td></tr>
+  <tr><td>5. Pruebas y cuadro comparativo (software original vs. réplica con IA)</td></tr>
+  <tr><td>6. Conclusiones y recomendaciones</td></tr>
+  <tr><td>7. Referencias y anexos</td></tr>
+</table>
+
+<!-- ============================== 1 ============================== -->
+<h1>1. Introducción y selección del software</h1>
+<p>La ingeniería inversa funcional permite deducir los requisitos, la arquitectura de interfaz y la lógica de
+procesamiento de un programa <b>observando únicamente su comportamiento</b> y los archivos que produce, sin acceder a su
+código fuente. En esta práctica se aplica ese enfoque sobre <b>Microsoft Paint</b> (versión 11.2609.441.0, Windows 11) y,
+con los hallazgos obtenidos, se reconstruye una réplica funcional en Python, <b>«Paint IA»</b>, con un modelo de lenguaje
+de gran escala (LLM) como asistente de síntesis de código. A la réplica se le añade una capacidad cognitiva que el
+programa original no tiene: el <b>reconocimiento de bocetos a mano alzada</b> con Google Gemini.</p>
+
+<h2>1.1 Justificación técnica de la elección (Opción B: Editor gráfico)</h2>
+<ul>
+  <li><b>Disponibilidad y legalidad:</b> MS Paint viene preinstalado en Windows 11, por lo que el análisis se hizo sobre el
+  software real, sin instalar herramientas de terceros ni descompilar binarios.</li>
+  <li><b>Enfoque técnico acotado:</b> el dominio (lienzo, coordenadas <i>(x, y)</i>, primitivas geométricas y paletas RGB)
+  se puede replicar con bibliotecas abiertas (Tkinter y Pillow) dentro del tiempo del laboratorio.</li>
+  <li><b>Formatos abiertos y verificables:</b> PNG y BMP son estándares públicos, así que la compatibilidad de archivos
+  entre el original y la réplica se puede comprobar byte a byte.</li>
+  <li><b>Valor añadido de la IA:</b> un editor de dibujo es el contexto natural para reconocer bocetos: el usuario dibuja y
+  la IA interpreta.</li>
+</ul>
+
+<h2>1.2 Alcance de la réplica</h2>
+<table>
+  <tr><th style="width:24%">Ámbito</th><th>Incluido en Paint IA</th><th style="width:30%">Fuera de alcance</th></tr>
+  <tr><td>Herramientas</td><td>Lápiz, pincel, borrador, relleno (bote de pintura), selector de colores, texto</td><td>Selección, recorte, lupa, 8 tipos de pincel</td></tr>
+  <tr><td>Formas</td><td>Línea, rectángulo, elipse y triángulo, con relleno opcional</td><td>19 formas restantes (curva, polígono, estrellas, flechas…)</td></tr>
+  <tr><td>Color</td><td>Color 1 / Color 2 (clic izquierdo / derecho), paleta de 20 colores idéntica a Paint, editor de colores</td><td>Colores personalizados persistentes</td></tr>
+  <tr><td>Edición e imagen</td><td>Deshacer / Rehacer (30 niveles), girar 90°/180°, voltear horizontal / vertical, limpiar</td><td>Cambiar tamaño y sesgar, capas, zoom</td></tr>
+  <tr><td>Archivos</td><td>Nuevo, abrir (PNG, BMP, JPG, GIF), guardar / guardar como (PNG, BMP 24 bits, JPG), aviso de cambios sin guardar</td><td>GIF de salida, imprimir, compartir</td></tr>
+  <tr><td>IA</td><td><span class="nueva">Reconocimiento de bocetos asíncrono (Gemini) con categoría, confianza, descripción y sugerencia</span></td><td>Funciones de Copilot / IA nativa de Paint</td></tr>
+</table>
+
+<!-- ============================== 2 ============================== -->
+<h1>2. Evidencias de ingeniería inversa</h1>
+<h2>2.1 Herramientas y método</h2>
+<table>
+  <tr><th style="width:23%">Herramienta</th><th style="width:20%">Tipo de análisis</th><th>Uso en esta práctica</th></tr>
+  <tr><td><b>UI Automation API</b> (<code>inspeccionar_paint.ps1</code>)</td><td>Caja negra · Fase 1</td><td>Es el mismo motor que usan <i>Inspect.exe</i> y <i>Accessibility Insights</i>. Un script en PowerShell abre Paint y recorre el árbol de controles en la vista de controles: tipo, nombre, AutomationId y atajo de teclado. Obtuvo {{UI_TOTAL}} elementos.</td></tr>
+  <tr><td><b>Get-Process / Modules</b></td><td>Caja gris · Fase 1</td><td>Inventario de las {{DLL_PAINT}} DLL que carga el proceso <code>mspaint.exe</code> y de su consumo de memoria (en lugar de Process Monitor, se inspeccionaron directamente los módulos cargados).</td></tr>
+  <tr><td><b>Analizador hexadecimal</b> (<code>analizar_cabeceras.py</code>)</td><td>Caja gris · Fase 2</td><td>Equivale a HxD: muestra el volcado hexadecimal y decodifica los chunks PNG y la cabecera BMP de los archivos de prueba.</td></tr>
+  <tr><td><b>Automatización UIA</b> (<code>guardar_con_paint.ps1</code>)</td><td>Fase 2</td><td>Hace que el propio MS Paint guarde la imagen de prueba de 10×10 px en PNG y BMP, usando sus menús <i>Voltear</i> y <i>Archivo › Guardar</i>.</td></tr>
+</table>
+<figure><img src="img/paint_original.png" style="width:100%"><figcaption>Figura 1. Ventana principal de MS Paint 11.2609 analizada (captura del proceso real mediante PrintWindow).</figcaption></figure>
+
+<h2>2.2 Árbol de interfaz capturado con UI Automation</h2>
+<p>Se recorrió el árbol completo de la ventana principal. La Tabla 2 resume los tipos de control encontrados y el
+extracto siguiente muestra la jerarquía de contenedores. Se omitieron los nodos <code>[Image]</code> (iconos) y se
+agruparon las listas largas; el árbol completo está en <code>analisis/arbol_ui_paint.txt</code>.</p>
+<pre class="arbol">{{ARBOL_UI}}</pre>
+<table class="bloque">
+  <tr><th>Tipo de control</th><th>Cant.</th><th>Tipo de control</th><th>Cant.</th><th>Tipo de control</th><th>Cant.</th></tr>
+  {{TABLA_CONTROLES}}
+</table>
+<p style="font-size:9pt"><i>Tabla 2. Resumen de los {{UI_TOTAL}} elementos del árbol UI Automation de MS Paint.</i></p>
+
+<h2>2.3 Inventario de controles principales y atajos de teclado</h2>
+<table>
+  <tr><th style="width:20%">Zona</th><th>Controles observados (nombre UIA)</th><th style="width:22%">Atajos (AcceleratorKey)</th></tr>
+  <tr><td>Barra de menús</td><td>Archivo (Nuevo, Abrir, Importar al lienzo, Recientes, Guardar, Guardar como, Guardar como proyecto, Imprimir, Compartir, Establecer como fondo, Propiedades de imagen, Salir) · Editar · Ver</td><td>Guardar: <b>Ctrl+S</b></td></tr>
+  <tr><td>Acceso rápido</td><td>Guardar, Compartir, Deshacer, Rehacer</td><td><b>Ctrl+Z</b>, <b>Ctrl+Y</b></td></tr>
+  <tr><td>Grupo Imagen</td><td>Recortar (CropButton), Quitar fondo, Girar (RotateDropdown), Voltear (Flip), Cambiar de tamaño y sesgar</td><td>—</td></tr>
+  <tr><td>Grupo Herramientas</td><td>Lápiz (PencilTool), Relleno, Texto, Borrador (EraserTool), Selector de colores, Lupa</td><td>—</td></tr>
+  <tr><td>Grupo Formas</td><td>Lista de 23 formas + Contorno de forma, Relleno de forma, Tamaño</td><td>—</td></tr>
+  <tr><td>Grupo Colores</td><td>Color 1 (Negro), Color 2 (Blanco), lista de 20 colores con nombre, Editar colores</td><td>—</td></tr>
+  <tr><td>Otros grupos</td><td>Selección, Pinceles (BrushesSplitButton), Copilot (CopilotDropDownButton), Capas</td><td>—</td></tr>
+  <tr><td>Lienzo y estado</td><td>Grupo «Usando la herramienta Brocha en el lienzo», barras de desplazamiento, sliders Tamaño y Opacidad, texto «2043 × 655 píxeles», combo de Zoom, Acercar / Alejar</td><td>—</td></tr>
+  <tr><td>Guardar como (submenú)</td><td>Imagen PNG, Imagen JPG, Imagen BMP, Imagen GIF, Otro formato</td><td>—</td></tr>
+</table>
+
+<h2>2.4 Matriz de trazabilidad funcional</h2>
+<p>Cada función esencial del original (16 identificadas, el mínimo exigido es 8) se rastrea hasta su control en el árbol
+UIA y hasta su implementación en la réplica.</p>
+<table style="font-size:8.3pt">
+  <tr><th style="width:5%">ID</th><th style="width:17%">Función en MS Paint</th><th style="width:18%">Control UIA observado</th><th style="width:22%">Entrada → Proceso → Salida</th><th style="width:24%">Implementación en Paint IA</th><th style="width:14%">Estado</th></tr>
+  <tr><td>F01</td><td>Lápiz</td><td>Button «Lápiz» id=PencilTool</td><td>Arrastre → trazo fino → píxeles</td><td><code>Documento.trazo()</code>, herramienta «lapiz»</td><td class="ok">Replicada</td></tr>
+  <tr><td>F02</td><td>Pinceles</td><td>RadioButton id=BrushesSplitButton</td><td>Arrastre → trazo grueso redondeado</td><td><code>trazo()</code> con tapas redondas, «pincel»</td><td class="parcial">Parcial (1 de 9)</td></tr>
+  <tr><td>F03</td><td>Borrador</td><td>Button id=EraserTool</td><td>Arrastre → pinta con Color 2</td><td><code>trazo()</code> con Color 2 y grosor ×3</td><td class="ok">Replicada</td></tr>
+  <tr><td>F04</td><td>Relleno</td><td>Button «Relleno»</td><td>Clic → inundación por vecindad</td><td><code>Documento.rellenar()</code> (flood fill)</td><td class="ok">Replicada</td></tr>
+  <tr><td>F05</td><td>Selector de colores</td><td>Button «Selector de colores»</td><td>Clic → lee píxel → Color 1/2</td><td><code>Documento.color_en()</code></td><td class="ok">Replicada</td></tr>
+  <tr><td>F06</td><td>Texto</td><td>Button «Texto»</td><td>Clic + texto → rasterizado</td><td><code>Documento.texto()</code> (Arial)</td><td class="parcial">Parcial (sin formato)</td></tr>
+  <tr><td>F07</td><td>Formas geométricas</td><td>List con 23 ListItem</td><td>Arrastre → vista previa → primitiva</td><td><code>linea/rectangulo/elipse/triangulo()</code></td><td class="parcial">Parcial (4 de 23)</td></tr>
+  <tr><td>F08</td><td>Relleno de forma</td><td>Button «Relleno de forma»</td><td>Opción → forma rellena</td><td>Casilla «Relleno de forma (Color 2)»</td><td class="ok">Replicada</td></tr>
+  <tr><td>F09</td><td>Color 1 / Color 2 y paleta</td><td>RadioButton «Color 1/2», List de 20</td><td>Clic izq./der. → color activo</td><td><code>PALETA_PAINT</code> (mismos 20 valores), <code>fijar_color()</code></td><td class="ok">Replicada</td></tr>
+  <tr><td>F10</td><td>Editar colores</td><td>Button «Editar colores»</td><td>Diálogo → color RGB</td><td><code>colorchooser.askcolor()</code></td><td class="ok">Replicada</td></tr>
+  <tr><td>F11</td><td>Tamaño del trazo</td><td>Slider «Tamaño»</td><td>Valor → grosor</td><td><code>Scale</code> 1–40</td><td class="ok">Replicada</td></tr>
+  <tr><td>F12</td><td>Deshacer / Rehacer</td><td>Button, atajos Ctrl+Z / Ctrl+Y</td><td>Atajo → historial de estados</td><td><code>deshacer()/rehacer()</code>, 30 niveles</td><td class="ok">Replicada</td></tr>
+  <tr><td>F13</td><td>Girar / Voltear</td><td>id=RotateDropdown, id=Flip</td><td>Menú → transformación</td><td><code>girar()</code>, <code>voltear()</code></td><td class="ok">Replicada</td></tr>
+  <tr><td>F14</td><td>Nuevo / Abrir</td><td>MenuItem Archivo › Nuevo, Abrir</td><td>Archivo → decodificación → lienzo</td><td><code>nuevo()</code>, <code>abrir()</code> (compone alfa sobre blanco)</td><td class="ok">Replicada</td></tr>
+  <tr><td>F15</td><td>Guardar / Guardar como</td><td>Ctrl+S, submenú PNG/JPG/BMP/GIF</td><td>Lienzo → codificación → archivo</td><td><code>guardar()</code>: PNG, BMP 24 bits, JPG a 96 ppp</td><td class="parcial">Parcial (sin GIF)</td></tr>
+  <tr><td>F16</td><td>Barra de estado</td><td>Text id=CanvasSizeTextBlock</td><td>Movimiento → posición / tamaño</td><td><code>estado_pos</code>, <code>estado_tam</code></td><td class="ok">Replicada</td></tr>
+  <tr><td>F17</td><td><i>(no existe)</i></td><td>—</td><td>Boceto → Gemini → etiqueta</td><td><code>modulo_ia.ReconocedorBocetos</code></td><td class="nueva">Nueva (IA)</td></tr>
+</table>
+
+<div class="bloque"><h2>2.5 Entradas, procesos y salidas identificados</h2>
+<table>
+  <tr><th style="width:33%">Entradas</th><th style="width:34%">Procesos</th><th>Salidas</th></tr>
+  <tr><td>Eventos de mouse (botón izquierdo = Color 1, derecho = Color 2), atajos de teclado y archivos de imagen (PNG, JPG, BMP, GIF y «Otro formato»).</td>
+      <td>Rasterización de trazos y primitivas, relleno por inundación, muestreo de color, transformaciones geométricas, historial de estados y codificación/decodificación mediante WIC.</td>
+      <td>Archivos PNG (RGBA + sRGB + gAMA + pHYs + XMP), JPG, BMP de 24 bits y GIF; impresión; fondo de escritorio; compartir.</td></tr>
+</table></div>
+
+<h2>2.6 Análisis de caja gris: bibliotecas cargadas</h2>
+<p>El proceso <code>mspaint.exe</code> cargó <b>{{DLL_PAINT}} DLL</b> y ocupó <b>{{MEM_PAINT_INI}} MB</b> recién abierto. Las
+bibliotecas más reveladoras permiten deducir su arquitectura interna:</p>
+<table>
+  <tr><th style="width:38%">DLL observada</th><th>Deducción arquitectónica</th></tr>
+  <tr><td><code>Microsoft.UI.Xaml.dll</code>, <code>Microsoft.UI.Xaml.Controls.dll</code>, <code>Microsoft.UI.Windowing.dll</code></td><td>Interfaz construida con <b>WinUI 3</b> (Windows App SDK), no con la clásica Win32/MFC.</td></tr>
+  <tr><td><code>d2d1.dll</code>, <code>d3d11.dll</code>, <code>dcomp.dll</code>, <code>D3DCOMPILER_47.dll</code></td><td>El lienzo se dibuja por <b>GPU</b> con Direct2D/Direct3D 11 y DirectComposition.</td></tr>
+  <tr><td><code>windowscodecs.dll</code></td><td>Los formatos de archivo usan <b>WIC</b> (Windows Imaging Component), lo que explica el chunk XMP en el PNG.</td></tr>
+  <tr><td><code>DWrite.dll</code>, <code>gdiplus.dll</code></td><td>Texto con DirectWrite y compatibilidad GDI+.</td></tr>
+  <tr><td><code>Microsoft.Windows.AI.AICapabilities.dll</code></td><td>Infraestructura para las funciones de IA nativas (Copilot, quitar fondo).</td></tr>
+  <tr><td><code>COMDLG32.dll</code>, <code>UIAutomationCore.dll</code></td><td>Diálogos comunes de Abrir/Guardar y soporte de accesibilidad (lo que hizo posible esta inspección).</td></tr>
+</table>
+
+<h2>2.7 Análisis de cabeceras de archivo (Fase 2)</h2>
+<p><b>Procedimiento:</b> se creó una imagen mínima de 10×10 px de un solo color (rojo de la paleta) y se hizo que el
+<b>propio MS Paint</b> la volviera a codificar y guardar en PNG y BMP (script de automatización UIA). Después se analizaron
+ambos archivos byte a byte.</p>
+<div class="bloque"><h3>a) PNG guardado por MS Paint ({{PNG_PAINT_BYTES}} bytes)</h3>
+<div class="hex">{{HEX_PNG_PAINT}}</div>
+<table style="font-size:8.5pt">{{CHUNKS_PNG_PAINT}}</table></div>
+<div class="bloque"><h3>b) BMP guardado por MS Paint ({{BMP_PAINT_BYTES}} bytes)</h3>
+<div class="hex">{{HEX_BMP_PAINT}}</div>
+<table style="font-size:8.5pt">{{CAMPOS_BMP_PAINT}}</table></div>
+<div class="nota"><b>Hallazgos que guiaron el diseño de la réplica:</b> (1) Paint guarda el PNG en RGBA de 8 bits con
+<code>sRGB</code>, <code>gAMA</code>, <code>pHYs</code> y metadatos XMP en <code>iTXt</code>; (2) el BMP es de 24 bits, sin
+compresión, con cabecera <code>BITMAPINFOHEADER</code> de 40 B, filas de abajo hacia arriba rellenadas a múltiplos de 4 bytes
+(10 px × 3 B = 30 B → 32 B) y orden de color BGR (<code>24 1C ED</code> = #ED1C24); (3) ambos formatos declaran
+<b>3779 px/m</b>, es decir, 96 ppp truncados.</div>
+
+<h2 class="salto">2.8 Diagrama de casos de uso y flujo funcional deducido</h2>
+<figure>
+<svg viewBox="0 0 720 490" width="100%" role="img" aria-label="Diagrama de casos de uso de Paint IA">
+  <rect x="190" y="12" width="360" height="468" rx="8" fill="#f7faf8" stroke="#0b5e3c" stroke-width="1.5"/>
+  <text x="370" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0b5e3c">Sistema: Paint IA</text>
+  <g stroke="#222" stroke-width="2" fill="none"><circle cx="70" cy="200" r="13"/><line x1="70" y1="213" x2="70" y2="258"/><line x1="44" y1="230" x2="96" y2="230"/><line x1="70" y1="258" x2="50" y2="292"/><line x1="70" y1="258" x2="90" y2="292"/></g>
+  <text x="70" y="312" text-anchor="middle" font-size="12" font-weight="bold">Usuario</text>
+  <g stroke="#777" stroke-width="1"><line x1="98" y1="232" x2="220" y2="64"/><line x1="98" y1="232" x2="220" y2="100"/><line x1="98" y1="232" x2="220" y2="136"/><line x1="98" y1="232" x2="220" y2="172"/><line x1="98" y1="232" x2="220" y2="208"/><line x1="98" y1="232" x2="220" y2="244"/><line x1="98" y1="232" x2="220" y2="280"/><line x1="98" y1="232" x2="220" y2="316"/><line x1="98" y1="232" x2="220" y2="352"/><line x1="98" y1="232" x2="220" y2="388"/><line x1="98" y1="234" x2="215" y2="440"/></g>
+  <ellipse cx="370" cy="64" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="68" text-anchor="middle" font-size="11">Dibujar a mano alzada (lápiz / pincel)</text><ellipse cx="370" cy="100" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="104" text-anchor="middle" font-size="11">Dibujar formas geométricas</text><ellipse cx="370" cy="136" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="140" text-anchor="middle" font-size="11">Rellenar área</text><ellipse cx="370" cy="172" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="176" text-anchor="middle" font-size="11">Borrar</text><ellipse cx="370" cy="208" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="212" text-anchor="middle" font-size="11">Seleccionar color (paleta / selector)</text><ellipse cx="370" cy="244" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="248" text-anchor="middle" font-size="11">Insertar texto</text><ellipse cx="370" cy="280" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="284" text-anchor="middle" font-size="11">Deshacer / Rehacer</text><ellipse cx="370" cy="316" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="320" text-anchor="middle" font-size="11">Girar / Voltear imagen</text><ellipse cx="370" cy="352" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="356" text-anchor="middle" font-size="11">Abrir imagen (PNG, BMP, JPG, GIF)</text><ellipse cx="370" cy="388" rx="150" ry="15" fill="#fff" stroke="#0b5e3c" stroke-width="1.3"/><text x="370" y="392" text-anchor="middle" font-size="11">Guardar imagen (PNG, BMP, JPG)</text>
+  <ellipse cx="370" cy="444" rx="155" ry="22" fill="#e8efff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="370" y="442" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d4ed8">Reconocer dibujo con IA</text>
+  <text x="370" y="457" text-anchor="middle" font-size="9.5" fill="#1d4ed8">(funcionalidad nueva)</text>
+  <line x1="525" y1="444" x2="598" y2="444" stroke="#1d4ed8" stroke-width="1.2"/>
+  <rect x="598" y="420" width="110" height="48" rx="5" fill="#e8efff" stroke="#1d4ed8"/>
+  <text x="653" y="439" text-anchor="middle" font-size="10" fill="#1d4ed8">«sistema externo»</text>
+  <text x="653" y="456" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1d4ed8">API Gemini</text>
+</svg>
+<figcaption>Figura 2. Diagrama de casos de uso. Los casos en verde se dedujeron de la observación de caja negra de MS Paint; el caso en azul es la capacidad cognitiva añadida, que depende de la API externa de Gemini.</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 720 330" width="100%" role="img" aria-label="Flujo de estados deducido de MS Paint">
+  <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+  <g font-size="11" text-anchor="middle">
+    <circle cx="22" cy="60" r="9" fill="#222"/>
+    <rect x="50" y="38" width="130" height="44" rx="10" fill="#fff" stroke="#0b5e3c" stroke-width="1.5"/><text x="115" y="57">Lienzo en blanco</text><text x="115" y="72" font-size="9.5" fill="#555">«Sin título - Paint»</text>
+    <rect x="290" y="38" width="130" height="44" rx="10" fill="#fff" stroke="#0b5e3c" stroke-width="1.5"/><text x="355" y="57">Herramienta</text><text x="355" y="72">activa</text>
+    <rect x="530" y="38" width="130" height="44" rx="10" fill="#fff" stroke="#0b5e3c" stroke-width="1.5"/><text x="595" y="57">Dibujando</text><text x="595" y="72" font-size="9.5" fill="#555">(vista previa)</text>
+    <rect x="530" y="150" width="130" height="44" rx="10" fill="#fff4e0" stroke="#c58a00" stroke-width="1.5"/><text x="595" y="169">Documento</text><text x="595" y="184" font-size="9.5">modificado («*»)</text>
+    <polygon points="355,140 415,172 355,204 295,172" fill="#fff" stroke="#0b5e3c" stroke-width="1.5"/><text x="355" y="169" font-size="10">¿Tiene</text><text x="355" y="182" font-size="10">ruta?</text>
+    <rect x="50" y="150" width="130" height="44" rx="10" fill="#fff" stroke="#0b5e3c" stroke-width="1.5"/><text x="115" y="169">Diálogo</text><text x="115" y="184">«Guardar como»</text>
+    <rect x="290" y="262" width="130" height="44" rx="10" fill="#e9f6ee" stroke="#11743a" stroke-width="1.5"/><text x="355" y="281">Documento</text><text x="355" y="296">guardado</text>
+    <polygon points="595,252 655,284 595,316 535,284" fill="#fff" stroke="#b42318" stroke-width="1.5"/><text x="595" y="281" font-size="9.5">¿Guardar</text><text x="595" y="294" font-size="9.5">cambios?</text>
+    <circle cx="700" cy="284" r="9" fill="none" stroke="#222" stroke-width="2"/><circle cx="700" cy="284" r="5" fill="#222"/>
+  </g>
+  <g stroke="#333" stroke-width="1.3" fill="none" marker-end="url(#fl)">
+    <line x1="31" y1="60" x2="48" y2="60"/><line x1="180" y1="60" x2="288" y2="60"/><line x1="420" y1="60" x2="528" y2="60"/>
+    <line x1="595" y1="82" x2="595" y2="148"/><path d="M530 162 C470 140 420 120 380 84"/>
+    <line x1="530" y1="172" x2="417" y2="172"/><line x1="295" y1="172" x2="182" y2="172"/>
+    <line x1="355" y1="204" x2="355" y2="260"/><path d="M115 194 C115 260 200 284 288 284"/>
+    <line x1="595" y1="194" x2="595" y2="250"/><line x1="535" y1="284" x2="422" y2="284"/><line x1="655" y1="284" x2="689" y2="284"/>
+  </g>
+  <g font-size="9.5" fill="#333" text-anchor="middle">
+    <text x="234" y="52">clic en herramienta</text><text x="474" y="52">presionar mouse</text>
+    <text x="640" y="120">soltar mouse</text><text x="500" y="108">Ctrl+Z o seguir</text><text x="500" y="120">dibujando</text>
+    <text x="474" y="166">Ctrl+S</text><text x="238" y="166">no</text><text x="366" y="236">sí</text>
+    <text x="150" y="266">aceptar</text><text x="640" y="226">cerrar ventana</text><text x="478" y="278">sí</text><text x="672" y="276">no</text>
+  </g>
+</svg>
+<figcaption>Figura 3. Flujo de estados deducido de MS Paint por observación (el título agrega «*» al modificar). La réplica implementa el mismo ciclo.</figcaption>
+</figure>
+
+<!-- ============================== 3 ============================== -->
+<h1>3. Ingeniería de prompts aplicada</h1>
+<p>La síntesis del código se hizo con <b>descomposición modular en tres iteraciones</b>, siguiendo la Fase 3 de la guía.
+Se usó el LLM <b>Claude (Anthropic)</b> como asistente de síntesis. Cada prompt se redactó solo con la especificación
+derivada de las Fases 1 y 2 (Sección 2), respetando la propiedad intelectual: no se usó ni se descompiló código de
+Microsoft. El registro completo está en <code>docs/prompts.md</code> del repositorio.</p>
+<h2>3.1 Especificación base (contexto común)</h2>
+<pre class="prompt">Hallazgos Fase 1: menús Archivo/Editar/Ver; acceso rápido Guardar (Ctrl+S), Deshacer (Ctrl+Z), Rehacer (Ctrl+Y); cinta agrupada en Selección, Imagen, Herramientas, Pinceles, Formas (23), Colores (Color 1/2 + 20 + Editar colores); barra de estado con tamaño del lienzo; slider Tamaño.
+Hallazgos Fase 2: PNG RGBA 8 bits con sRGB, gAMA, pHYs=3779 px/m e iTXt (XMP); BMP 24 bits BI_RGB, cabecera de 40 B, filas de abajo hacia arriba con relleno a 4 bytes, 96 ppp; rojo de paleta = #ED1C24.</pre>
+<h2>3.2 Prompt 1: Interfaz (GUI)</h2>
+<pre class="prompt">Actúa como desarrollador senior de Python con Tkinter. Genera el módulo paint_ia/interfaz.py de una aplicación de dibujo llamada "Paint IA" que replique la disposición ergonómica observada en MS Paint de Windows 11:
+1. Barra de menús: Archivo (Nuevo Ctrl+N, Abrir Ctrl+O, Guardar Ctrl+S, Guardar como F12, Salir), Editar (Deshacer Ctrl+Z, Rehacer Ctrl+Y, Limpiar), Imagen (Girar 90°/180°, Voltear) e IA (Reconocer dibujo Ctrl+I).
+2. "Cinta" horizontal con grupos etiquetados: Herramientas (Lápiz, Pincel, Borrador, Relleno, Selector, Texto), Formas (Línea, Rectángulo, Elipse, Triángulo), Tamaño (1 a 40), Colores (Color 1 y Color 2, paleta de 20 colores con los mismos valores hexadecimales de Paint, Editar colores) e IA (botón "Reconocer dibujo").
+3. Canvas central con barras de desplazamiento y lienzo blanco de 800x500 px sobre fondo gris.
+4. Panel derecho "Asistente IA". 5. Barra de estado: posición (x, y), tamaño del lienzo y estado de la IA.
+6. Clic izquierdo dibuja con Color 1 y clic derecho con Color 2 (como Paint).
+Deja métodos stub para la lógica y la IA. Usa nombres en español, docstrings y resalta la herramienta activa.</pre>
+<h2>3.3 Prompt 2: Lógica core</h2>
+<pre class="prompt">Genera paint_ia/lienzo.py con la lógica de negocio separada de la interfaz y conéctalo a interfaz.py:
+1. Clase Documento que mantenga el dibujo como imagen Pillow RGB (fuente de verdad: lo guardado = lo que se ve).
+2. Operaciones: trazo a mano alzada (lápiz/pincel con extremos redondeados), borrador (Color 2), línea, rectángulo, elipse, triángulo, relleno por inundación, selector de color y texto.
+3. Deshacer/Rehacer con máximo 30 estados. 4. Girar 90°/180° y voltear.
+5. Archivos compatibles con Paint según el análisis de cabeceras: abrir PNG/BMP/JPG/GIF; guardar PNG (pHYs 96 ppp), BMP 24 bits sin compresión a 96 ppp y JPG calidad 95; controlar cambios sin guardar.
+6. Vista previa de formas con elementos temporales del Canvas y confirmación al soltar el mouse.
+Maneja las excepciones de E/S con mensajes claros.</pre>
+<h2>3.4 Prompt 3: Módulo de IA (acoplamiento asíncrono)</h2>
+<pre class="prompt">Genera paint_ia/modulo_ia.py con RECONOCIMIENTO DE BOCETOS A MANO ALZADA usando la API REST de Google Gemini (GEMINI_API_KEY y GEMINI_MODELO en .env con python-dotenv):
+1. ReconocedorBocetos.reconocer(imagen) -> ResultadoIA: recortar el área dibujada y reducir a máx. 512 px; enviar PNG base64 con salida estructurada JSON (responseMimeType + responseSchema): objeto, categoria, confianza (0 a 1), descripcion, sugerencia; medir latencia; manejar sin clave, lienzo vacío, timeout (20 s), HTTP y JSON inválido.
+2. reconocer_async(imagen, callback): ejecutar en threading.Thread (daemon) y entregar el resultado a Tkinter por una queue.Queue revisada con root.after(), porque Tkinter no es seguro entre hilos.
+3. En la interfaz: deshabilitar el botón mientras procesa, mostrar "Analizando…" y el resultado con su latencia.</pre>
+
+<h2>3.5 Depuración de los errores generados por el modelo</h2>
+<table style="font-size:8.6pt">
+  <tr><th style="width:4%">#</th><th style="width:34%">Error en el código generado</th><th style="width:28%">Cómo se detectó</th><th>Corrección aplicada</th></tr>
+  <tr><td>1</td><td>PNG/BMP guardados con 3780 px/m; Paint usa <b>3779 px/m</b>. Pillow redondea 96 ppp y Paint trunca.</td><td>Prueba unitaria contrastada con el hallazgo de la Fase 2.</td><td><code>DPI_PAINT = 3779 × 0.0254</code>. El BMP quedó <b>idéntico byte a byte</b> al de Paint.</td></tr>
+  <tr><td>2</td><td><code>api_key or os.getenv()</code>: una clave vacía explícita se reemplazaba por la del <code>.env</code>.</td><td>La prueba «sin clave» llamó a la API real (<code>error</code> era <code>None</code>).</td><td><code>os.getenv(...) if api_key is None else api_key</code>.</td></tr>
+  <tr><td>3</td><td>Barra de estado empaquetada con un índice frágil <code>winfo_children()[1]</code>.</td><td>Revisión del código antes de ejecutarlo.</td><td>Referencia explícita <code>before=self._cuerpo</code>.</td></tr>
+  <tr><td>4</td><td><code>Image.getdata()</code> obsoleto en Pillow 13.</td><td><code>DeprecationWarning</code> en las pruebas.</td><td>Comparaciones con <code>tobytes()</code>.</td></tr>
+  <tr><td>5</td><td>Script de medición con un parámetro llamado <code>$args</code> (variable reservada de PowerShell).</td><td>Todas las mediciones daban 30 000 ms y 0 MB.</td><td>Renombrado a <code>$argumentos</code>; Python se busca por su PID.</td></tr>
+  <tr><td>6</td><td>La fuente por defecto de Pillow no dibuja tildes («ťrbol»).</td><td>Inspección visual de la hoja de bocetos.</td><td><code>ImageFont.truetype("arial.ttf")</code>.</td></tr>
+</table>
+<p>El código generado funcionó en su mayor parte al primer intento, pero los detalles de <b>interoperabilidad</b> solo se
+pudieron validar contrastándolos con la evidencia de ingeniería inversa. Sin el análisis hexadecimal de la Fase 2, el
+error 1 habría pasado desapercibido.</p>
+
+<!-- ============================== 4 ============================== -->
+<h1>4. Arquitectura del prototipo e integración de IA</h1>
+<h2>4.1 Diagrama de componentes</h2>
+<figure>
+<svg viewBox="0 0 720 362" width="100%" role="img" aria-label="Diagrama de componentes de Paint IA">
+  <defs><marker id="fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+  <rect x="10" y="10" width="470" height="310" rx="8" fill="#f7faf8" stroke="#0b5e3c" stroke-dasharray="5 4"/>
+  <text x="22" y="30" font-size="12" font-weight="bold" fill="#0b5e3c">Aplicación Paint IA (Python 3.12, proceso local)</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="30" y="48" width="130" height="44" rx="5" fill="#fff" stroke="#333"/><text x="95" y="67" font-weight="bold">main.py</text><text x="95" y="82" font-size="9.5" fill="#555">arranque + DPI</text>
+    <rect x="190" y="40" width="270" height="70" rx="5" fill="#fff" stroke="#0b5e3c" stroke-width="2"/><text x="325" y="62" font-weight="bold">interfaz.py · AplicacionPaint</text>
+    <text x="325" y="78" font-size="9.5" fill="#555">Tkinter: menús, cinta, Canvas, panel IA,</text><text x="325" y="91" font-size="9.5" fill="#555">barra de estado, eventos de mouse/teclado</text>
+    <text x="325" y="104" font-size="9" fill="#0b5e3c">[Prompt 1]</text>
+    <rect x="30" y="170" width="200" height="70" rx="5" fill="#fff" stroke="#0b5e3c" stroke-width="2"/><text x="130" y="192" font-weight="bold">lienzo.py · Documento</text>
+    <text x="130" y="208" font-size="9.5" fill="#555">Pillow: imagen RGB, dibujo,</text><text x="130" y="221" font-size="9.5" fill="#555">historial, girar/voltear, E/S</text><text x="130" y="234" font-size="9" fill="#0b5e3c">[Prompt 2]</text>
+    <rect x="260" y="170" width="200" height="70" rx="5" fill="#eef3ff" stroke="#1d4ed8" stroke-width="2"/><text x="360" y="192" font-weight="bold" fill="#1d4ed8">modulo_ia.py</text>
+    <text x="360" y="208" font-size="9.5" fill="#555">ReconocedorBocetos: preproceso,</text><text x="360" y="221" font-size="9.5" fill="#555">REST, threading + queue</text><text x="360" y="234" font-size="9" fill="#1d4ed8">[Prompt 3]</text>
+    <rect x="300" y="268" width="120" height="36" rx="5" fill="#fff" stroke="#888"/><text x="360" y="290" font-size="10">.env (python-dotenv)</text>
+    <rect x="30" y="268" width="200" height="36" rx="5" fill="#fff" stroke="#888"/><text x="130" y="290" font-size="10">Archivos PNG · BMP · JPG</text>
+    <rect x="540" y="170" width="165" height="70" rx="5" fill="#e8efff" stroke="#1d4ed8"/><text x="622" y="192" font-size="9.5" fill="#1d4ed8">«servicio externo»</text>
+    <text x="622" y="208" font-weight="bold" fill="#1d4ed8">Google Gemini API</text><text x="622" y="224" font-size="9.5" fill="#555">gemini-3.5-flash-lite</text>
+    <rect x="540" y="268" width="165" height="36" rx="5" fill="#fff" stroke="#888"/><text x="622" y="290" font-size="10">MS Paint (original)</text>
+  </g>
+  <g stroke="#333" stroke-width="1.3" fill="none" marker-end="url(#fc)">
+    <line x1="160" y1="70" x2="188" y2="70"/><line x1="260" y1="110" x2="160" y2="168"/><line x1="380" y1="110" x2="370" y2="168"/>
+    <line x1="360" y1="240" x2="360" y2="266"/><line x1="130" y1="240" x2="130" y2="266"/>
+    <line x1="460" y1="205" x2="538" y2="205"/><path d="M130 304 V340 H622 V306" stroke-dasharray="4 3"/>
+  </g>
+  <g font-size="9" fill="#333">
+    <text x="150" y="135">usa (dibuja, guarda)</text><text x="380" y="140">reconocer_async()</text>
+    <text x="470" y="198">HTTPS POST</text><text x="472" y="222">JSON estructurado</text>
+    <text x="380" y="354" text-anchor="middle">interoperabilidad: el MS Paint original abre los archivos generados por Paint IA</text><text x="138" y="258">guardar()/abrir()</text>
+  </g>
+</svg>
+<figcaption>Figura 4. Componentes de la solución. La interfaz, la lógica y la IA son módulos independientes, cada uno generado por uno de los tres prompts.</figcaption>
+</figure>
+<table>
+  <tr><th style="width:22%">Archivo</th><th style="width:9%">Líneas</th><th>Responsabilidad</th></tr>
+  {{TABLA_MODULOS}}
+</table>
+
+<h2>4.2 Explicación técnica del módulo de IA</h2>
+<ol>
+  <li><b>Preprocesamiento:</b> la imagen del lienzo se convierte a escala de grises y se invierte; con un umbral se obtiene la
+  caja que contiene el trazo (<code>getbbox</code>), se recorta con 20 px de margen y se reduce a un máximo de 512 px. Así se
+  envían solo los píxeles útiles y baja la latencia. Si el lienzo está vacío, no se llama a la API.</li>
+  <li><b>Inferencia multimodal:</b> el recorte se codifica en PNG Base64 y se envía a <code>generateContent</code> de Gemini
+  junto con un prompt en español. Se usa <b>salida estructurada</b> (<code>responseMimeType: application/json</code> +
+  <code>responseSchema</code>), que obliga al modelo a devolver los campos <i>objeto, categoría (enumerada), confianza,
+  descripción y sugerencia</i>, con temperatura 0.2 para que las respuestas sean estables.</li>
+  <li><b>Acoplamiento asíncrono:</b> la petición corre en un <code>threading.Thread</code> daemon sobre una <i>copia</i> de la
+  imagen, así que el usuario puede seguir dibujando. Como Tkinter no es seguro entre hilos, el resultado se deposita en una
+  <code>queue.Queue</code> que la interfaz revisa cada 100 ms con <code>root.after()</code>.</li>
+  <li><b>Manejo de errores:</b> falta de clave, lienzo vacío, tiempo de espera (20 s), errores de red, HTTP con mensaje del
+  servidor y JSON inválido. Todos se convierten en un <code>ResultadoIA</code> con el campo <code>error</code>, que el
+  panel muestra sin cerrar la aplicación.</li>
+</ol>
+<figure>
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="Diagrama de secuencia del reconocimiento asíncrono">
+  <defs><marker id="fs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs>
+  <g font-size="11" text-anchor="middle" font-weight="bold">
+    <rect x="20" y="10" width="110" height="30" rx="4" fill="#fff" stroke="#333"/><text x="75" y="30">Usuario</text>
+    <rect x="190" y="10" width="150" height="30" rx="4" fill="#f0f7f3" stroke="#0b5e3c"/><text x="265" y="30">Interfaz (hilo Tk)</text>
+    <rect x="400" y="10" width="130" height="30" rx="4" fill="#eef3ff" stroke="#1d4ed8"/><text x="465" y="30">Hilo «hilo-gemini»</text>
+    <rect x="590" y="10" width="110" height="30" rx="4" fill="#e8efff" stroke="#1d4ed8"/><text x="645" y="30">API Gemini</text>
+  </g>
+  <g stroke="#999" stroke-dasharray="4 4"><line x1="75" y1="40" x2="75" y2="290"/><line x1="265" y1="40" x2="265" y2="290"/><line x1="465" y1="40" x2="465" y2="290"/><line x1="645" y1="40" x2="645" y2="290"/></g>
+  <g stroke="#333" stroke-width="1.3" fill="none" marker-end="url(#fs)">
+    <line x1="75" y1="62" x2="263" y2="62"/><line x1="265" y1="90" x2="463" y2="90"/>
+    <line x1="465" y1="140" x2="643" y2="140"/><line x1="645" y1="175" x2="467" y2="175" stroke-dasharray="5 3"/>
+    <line x1="465" y1="205" x2="267" y2="205" stroke-dasharray="5 3"/><line x1="265" y1="262" x2="77" y2="262" stroke-dasharray="5 3"/>
+    <path d="M265 112 h40 v14 h-38"/><path d="M465 112 h40 v14 h-38"/><path d="M265 228 h40 v14 h-38"/>
+  </g>
+  <g font-size="9.5" fill="#222">
+    <text x="170" y="57" text-anchor="middle">clic «Reconocer dibujo»</text>
+    <text x="365" y="85" text-anchor="middle">reconocer_async(copia)</text>
+    <text x="310" y="108">botón deshabilitado; la GUI</text><text x="310" y="121">sigue respondiendo (&lt; 80 ms)</text>
+    <text x="510" y="108">preparar_imagen()</text><text x="510" y="121">recorte ≤ 512 px</text>
+    <text x="555" y="135" text-anchor="middle">POST generateContent</text>
+    <text x="555" y="170" text-anchor="middle">JSON (objeto, confianza…)</text>
+    <text x="365" y="200" text-anchor="middle">cola.put(resultado)</text>
+    <text x="310" y="224">after(100): revisar_cola()</text><text x="310" y="252">_mostrar_resultado()</text>
+    <text x="170" y="257" text-anchor="middle">«Casa» · 98 % · latencia</text>
+  </g>
+</svg>
+<figcaption>Figura 5. Secuencia del reconocimiento asíncrono: la llamada de red nunca se ejecuta en el hilo de la interfaz.</figcaption>
+</figure>
+
+<h2>4.3 Prototipo en funcionamiento</h2>
+<figure><img src="img/app_analizando.png" style="width:100%"><figcaption>Figura 6. Paint IA durante la inferencia: botón deshabilitado («Analizando…») mientras la interfaz sigue respondiendo.</figcaption></figure>
+<figure><img src="img/app_ia_resultado.png" style="width:100%"><figcaption>Figura 7. Resultado de la IA para un dibujo hecho con las herramientas de la réplica (formas, relleno, pincel y líneas): «Casa», categoría LUGAR, confianza 98 %.</figcaption></figure>
+
+<!-- ============================== 5 ============================== -->
+<h1>5. Pruebas y cuadro comparativo</h1>
+<p><b>Entorno de pruebas:</b> Windows 11, Python {{PY_VER}}, Pillow {{PIL_VER}}, Tk 8.6, MS Paint 11.2609.441.0,
+modelo <code>{{MODELO}}</code>. Todas las pruebas son reproducibles con los scripts de la carpeta <code>pruebas/</code>.</p>
+<div class="kpis">
+  <div class="kpi"><b>{{UNIT_OK}}/{{UNIT_TOTAL}}</b><span>pruebas unitarias aprobadas</span></div>
+  <div class="kpi"><b>{{COMPAT_OK}}/{{COMPAT_TOTAL}}</b><span>archivos abiertos en MS Paint sin errores</span></div>
+  <div class="kpi"><b>{{IA_PREC}}</b><span>precisión de la IA ({{IA_ACIERTOS}}/{{IA_CASOS}} bocetos)</span></div>
+  <div class="kpi"><b>{{IA_LAT}} s</b><span>latencia media de la IA</span></div>
+</div>
+
+<h2>5.1 Pruebas unitarias (caja blanca de la réplica)</h2>
+<p>Con <code>unittest</code> se verificaron el dibujo (trazos, formas, relleno que no se desborda, selector de color),
+Deshacer/Rehacer y su límite de 30 estados, girar y voltear, la ida y vuelta de archivos sin pérdida, la apertura de PNG
+con transparencia, el formato exacto del BMP y del PNG frente a Paint, y el preprocesamiento de la IA (lienzo vacío,
+recorte y falta de clave). <b>Resultado: {{UNIT_OK}} de {{UNIT_TOTAL}} pruebas aprobadas.</b></p>
+
+<h2>5.2 Interoperabilidad: archivos de la réplica abiertos en MS Paint</h2>
+<p>Se guardó el dibujo de la Figura 7 en los tres formatos y un script los abrió en el MS Paint original, verificando por UI
+Automation que el título mostrara el archivo y que no apareciera ningún cuadro de error.</p>
+<table>
+  <tr><th>Archivo generado por Paint IA</th><th>Formato</th><th>Tamaño</th><th>¿Abre en MS Paint?</th><th>Diálogos de error</th></tr>
+  {{TABLA_COMPAT}}
+</table>
+<figure><img src="img/paint_abre_replica.png" style="width:92%"><figcaption>Figura 8. El MS Paint original abre sin errores el PNG creado por Paint IA (800 × 500 px, 3.5 KB).</figcaption></figure>
+
+<div class="bloque"><h3>Comparación de cabeceras: archivo de 10×10 px guardado por cada programa</h3>
+<table>
+  <tr><th style="width:26%">Característica</th><th style="width:37%">MS Paint</th><th>Paint IA</th></tr>
+  <tr><td>BMP: tamaño total</td><td>374 B</td><td>374 B</td></tr>
+  <tr><td>BMP: cabecera / bits / compresión</td><td>BITMAPINFOHEADER 40 B · 24 bits · BI_RGB</td><td>BITMAPINFOHEADER 40 B · 24 bits · BI_RGB</td></tr>
+  <tr><td>BMP: resolución</td><td>3779 px/m (96 ppp)</td><td>3779 px/m (96 ppp)</td></tr>
+  <tr><td><b>BMP: comparación binaria</b></td><td colspan="2" class="ok" style="text-align:center">{{BMP_IDENTICO}}</td></tr>
+  <tr><td>PNG: tamaño total</td><td>{{PNG_PAINT_BYTES}} B</td><td>{{PNG_REPLICA_BYTES}} B</td></tr>
+  <tr><td>PNG: tipo de color</td><td>6 (RGBA, 8 bits)</td><td>2 (RGB, 8 bits)</td></tr>
+  <tr><td>PNG: chunks</td><td>IHDR, sRGB, gAMA, pHYs, iTXt (XMP), IDAT, IEND</td><td>IHDR, pHYs, IDAT, IEND</td></tr>
+  <tr><td>PNG: resolución</td><td>3779 px/m (96 ppp)</td><td>3779 px/m (96 ppp)</td></tr>
+</table></div>
+<p>El BMP es idéntico byte a byte. El PNG de la réplica es válido y <b>{{PNG_AHORRO}} % más liviano</b>, porque no incluye el
+canal alfa (el lienzo es opaco) ni los metadatos XMP que agrega WIC. Paint lo abre sin problemas.</p>
+
+<h2>5.3 Rendimiento: tiempo de arranque y memoria</h2>
+<p>Se ejecutó cada programa 3 veces, midiendo el tiempo hasta que aparece la ventana y el consumo de memoria (Working Set)
+4 s después, con el lienzo vacío.</p>
+<table>
+  <tr><th>Programa</th><th>Corrida</th><th>Arranque (ms)</th><th>Memoria (MB)</th><th>DLL cargadas</th></tr>
+  {{TABLA_RENDIMIENTO}}
+</table>
+
+<h2>5.4 Precisión y latencia del módulo de IA</h2>
+<p>Se generaron 12 bocetos en blanco y negro con trazos temblorosos que simulan el mouse (Figura 9). Cada uno se envió
+a Gemini y la respuesta se comparó con una lista de sinónimos aceptados (por ejemplo, «auto», «carro» o «coche»).</p>
+<figure><img src="img/bocetos_prueba.png" style="width:100%"><figcaption>Figura 9. Bocetos de prueba con la etiqueta esperada → respuesta de la IA (azul = acierto).</figcaption></figure>
+<table>
+  <tr><th>Boceto esperado</th><th>Respuesta de la IA</th><th>Categoría</th><th>Confianza</th><th>Latencia (ms)</th><th>Resultado</th></tr>
+  {{TABLA_IA}}
+</table>
+<p><b>Resumen:</b> precisión {{IA_PREC}} ({{IA_ACIERTOS}}/{{IA_CASOS}}), confianza media {{IA_CONF}}, latencia media
+{{IA_LAT_MS}} ms (mediana {{IA_MED}} ms; mínima {{IA_MIN}} ms; máxima {{IA_MAX}} ms). La interfaz solo estuvo ocupada
+menos de <b>80 ms</b> al lanzar la consulta; el resto del tiempo siguió respondiendo.</p>
+<div class="nota"><b>Limitación:</b> los bocetos de prueba son claros y tienen un solo objeto. Con dibujos reales más
+ambiguos o abstractos la precisión puede bajar, y la latencia depende de la conexión a Internet y de la carga del servicio
+de Google.</div>
+
+<div class="bloque"><h2>5.5 Cuadro comparativo general: software original vs. réplica con IA</h2>
+<table>
+  <tr><th style="width:21%">Criterio</th><th style="width:37%">MS Paint (original)</th><th>Paint IA (réplica)</th></tr>
+  <tr><td>Tecnología</td><td>WinUI 3, Direct2D/Direct3D (GPU), WIC; aplicación empaquetada de la Microsoft Store</td><td>Python 3.12, Tkinter, Pillow (CPU); código abierto, {{LOC_APP}} líneas</td></tr>
+  <tr><td>Consumo de memoria</td><td>{{MEM_PAINT}} MB (media)</td><td><b>{{MEM_REPLICA}} MB</b> (media, unas {{MEM_RATIO}} veces menos)</td></tr>
+  <tr><td>DLL cargadas</td><td>{{DLL_PAINT}}</td><td>{{DLL_REPLICA}}</td></tr>
+  <tr><td>Tiempo de arranque</td><td>{{ARR_PAINT}} ms (media)</td><td>{{ARR_REPLICA}} ms (mediana; {{ARR_FRIO}} ms en frío, por el intérprete de Python)</td></tr>
+  <tr><td>Compatibilidad de archivos</td><td>PNG, JPG, BMP, GIF y otros vía WIC</td><td>Abre PNG/BMP/JPG/GIF; guarda PNG/BMP/JPG compatibles (BMP idéntico; 3/3 abren en Paint)</td></tr>
+  <tr><td>Funciones base</td><td>Selección, capas, 23 formas, 9 pinceles, zoom, recortar, texto con formato</td><td>13 de 16 funciones esenciales replicadas (3 de forma parcial); 4 formas, 1 pincel</td></tr>
+  <tr><td>Tiempo de respuesta al dibujar</td><td>Inmediato (GPU)</td><td>Inmediato en lienzos de 800×500 (vista previa en Canvas, confirmación en Pillow)</td></tr>
+  <tr><td><b>Capacidades cognitivas</b></td><td>Copilot y quitar fondo (requieren cuenta / hardware compatible)</td><td class="nueva">Reconoce bocetos a mano alzada: objeto, categoría, confianza, descripción y sugerencia de mejora ({{IA_PREC}} de acierto, ≈{{IA_LAT}} s, asíncrono)</td></tr>
+</table></div>
+
+<!-- ============================== 6 ============================== -->
+<h1>6. Conclusiones y recomendaciones</h1>
+<h2>6.1 Conclusiones</h2>
+<ol>
+  <li>La <b>ingeniería inversa funcional sin descompilar</b> fue suficiente para deducir la arquitectura de MS Paint. El
+  árbol de UI Automation ({{UI_TOTAL}} elementos) reveló su organización en grupos y atajos; las {{DLL_PAINT}} DLL cargadas
+  revelaron WinUI 3, renderizado por GPU y codificación con WIC; y el análisis hexadecimal reveló el formato exacto de sus
+  archivos.</li>
+  <li>La evidencia de la Fase 2 fue decisiva para la <b>interoperabilidad</b>: gracias a ella se detectó que Paint escribe
+  3779 px/m y no 3780. Con esa corrección el BMP de la réplica es <b>idéntico byte a byte</b> al de Paint, y los 3 formatos
+  generados se abren en el original sin errores.</li>
+  <li>La <b>descomposición modular en tres prompts</b> (interfaz, lógica e IA) produjo un código ordenado en módulos
+  independientes y fáciles de probar. Aun así, el código generado por la IA <b>necesitó depuración humana</b> (6 errores
+  documentados): el LLM acelera la síntesis, pero no reemplaza la verificación con pruebas.</li>
+  <li>El módulo de IA aporta una capacidad que el original no tiene: reconoció correctamente {{IA_ACIERTOS}} de
+  {{IA_CASOS}} bocetos con una latencia media de {{IA_LAT}} s. Gracias al acoplamiento asíncrono (threading + queue), la
+  interfaz no se congela durante la inferencia.</li>
+  <li>La réplica consume <b>{{MEM_RATIO}} veces menos memoria</b> que Paint ({{MEM_REPLICA}} MB frente a {{MEM_PAINT}} MB),
+  a cambio de menos funciones y un arranque algo más lento por el intérprete de Python.</li>
+</ol>
+<h2>6.2 Reflexión crítica sobre la IA generativa en la reingeniería de software</h2>
+<p>La IA generativa reduce drásticamente el tiempo para pasar de una especificación a un prototipo funcional, pero su
+calidad depende por completo de la calidad de la especificación. Un prompt basado en hallazgos medibles (por ejemplo,
+«BMP de 24 bits a 3779 px/m») produce código interoperable y verificable; un prompt vago («haz un Paint») produce algo
+que solo se parece al original. La ingeniería inversa y las pruebas siguen siendo responsabilidad del ingeniero. También
+debe respetarse la ética: la réplica se basó solo en comportamiento observable y en estándares abiertos (PNG, BMP), sin
+copiar código ni recursos gráficos propietarios.</p>
+<h2>6.3 Recomendaciones</h2>
+<ul>
+  <li>Ampliar la réplica con selección rectangular, zoom y el resto de formas, manteniendo la separación interfaz/lógica.</li>
+  <li>Agregar un modo de <b>IA local sin conexión</b> (por ejemplo, con Ollama y un modelo de visión) para no depender de
+  Internet ni exponer los dibujos a un servicio externo.</li>
+  <li>Evaluar la IA con un conjunto más grande de dibujos reales hechos por distintas personas, para medir la precisión en
+  condiciones menos ideales.</li>
+  <li>No subir nunca el archivo <code>.env</code> al repositorio (ya está en <code>.gitignore</code>) y rotar la clave de
+  la API si se expone.</li>
+  <li>Empaquetar la aplicación (por ejemplo, con PyInstaller) para reducir el tiempo de arranque en frío y facilitar su
+  distribución.</li>
+</ul>
+
+<!-- ============================== 7 ============================== -->
+<h1>7. Referencias y anexos</h1>
+<h2>7.1 Referencias</h2>
+<ul>
+  <li>Microsoft. <i>UI Automation Overview</i>. Microsoft Learn: documentación de .NET y Windows.</li>
+  <li>W3C. <i>Portable Network Graphics (PNG) Specification (Third Edition)</i>.</li>
+  <li>Microsoft. <i>BITMAPINFOHEADER structure (wingdi.h)</i>. Microsoft Learn.</li>
+  <li>Google. <i>Gemini API: Image understanding</i> y <i>Structured output</i>. ai.google.dev.</li>
+  <li>Python Software Foundation. <i>tkinter</i>, <i>threading</i> y <i>queue</i>: documentación de Python 3.12.</li>
+  <li>Clark, A. y colaboradores. <i>Pillow (PIL Fork) Documentation</i>.</li>
+</ul>
+<h2>7.2 Anexo: estructura del repositorio</h2>
+<pre class="corto" style="font-size:7.2pt;line-height:1.2">{{ESTRUCTURA}}</pre>
+<h2>7.3 Anexo: ejecución</h2>
+<pre class="corto">git clone {{REPO}}
+cd paint-ia-unamad
+pip install -r requirements.txt
+copy .env.example .env      (y pegar la clave de Gemini en GEMINI_API_KEY)
+python main.py              (aplicación)
+python -m unittest pruebas.prueba_logica -v     (pruebas unitarias)
+python -m pruebas.prueba_ia                     (precisión y latencia de la IA)</pre>
+
+</body>
+</html>

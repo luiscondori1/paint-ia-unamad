@@ -1,0 +1,1 @@
+﻿paint_memoria_mb;160.7
